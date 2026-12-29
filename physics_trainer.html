@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>PHYSICS — тренажёр по физике</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#17243a;--muted:#75839a;--line:#e6ebf2;--blue:#3569d4;--blue2:#eaf0ff;--green:#218653;--red:#c45248;--shadow:0 12px 35px rgba(27,48,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #9db8ff;outline-offset:2px}.app{min-height:100vh}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}.nav{display:flex;gap:7px}.nav button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:650}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}.profile{font-size:13px;color:var(--muted);background:#f0f3f8;border-radius:30px;padding:8px 13px}.container{max-width:1180px;margin:auto;padding:42px 24px 70px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch;margin-bottom:30px}.hero-main{background:linear-gradient(125deg,#183d83,#3974df);border-radius:24px;padding:38px;color:#fff;position:relative;overflow:hidden;min-height:260px}.hero-main:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff24;border-radius:50%;right:-40px;top:-95px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.72}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.1;max-width:540px;margin:15px 0 12px;letter-spacing:-.04em}.hero p{color:#dce7ff;max-width:520px;margin:0 0 24px}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:750;transition:.18s}.primary{background:var(--blue);color:white;box-shadow:0 5px 14px #3569d433}.primary:hover{background:#2859bd;transform:translateY(-1px)}.hero .primary{background:#fff;color:#2457b9;position:relative;z-index:1}.secondary{background:#f0f4fb;color:#355078}.hero-side{background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}.side-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.streak{font-size:42px;font-weight:850;letter-spacing:-.05em;margin:15px 0 0}.streak small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.mini-stat{background:#f6f8fc;border-radius:13px;padding:13px}.mini-stat b{display:block;font-size:20px}.mini-stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 17px}.section-head h2{margin:0;font-size:23px;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.2s;box-shadow:0 3px 12px #203c6505}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd8f3}.cat-icon{width:44px;height:44px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;font-size:22px;margin-bottom:16px}.category h3{margin:0 0 5px;font-size:16px}.category p{margin:0;color:var(--muted);font-size:12px}.category .count{display:inline-block;margin-top:14px;color:var(--blue);font-size:12px;font-weight:750}.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.info-card h3{margin:0 0 8px}.info-card p{color:var(--muted);font-size:13px;margin:0}.view{display:none}.view.active{display:block}.quiz-wrap{max-width:780px;margin:0 auto}.back{border:0;background:transparent;color:var(--muted);font-weight:650;padding:7px 0;margin-bottom:17px}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:13px}.progress{height:7px;background:#e4eaf3;border-radius:20px;overflow:hidden;margin-bottom:20px}.progress span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.question-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:var(--shadow)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:800;padding:6px 10px;border-radius:30px}.question-card h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.035em;margin:15px 0 8px}.description{color:#63728a;margin:0 0 22px}.formula{background:#f2f5fb;border-radius:16px;text-align:center;padding:25px 12px;margin:18px 0 24px;color:#2457b9;font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:.02em}.prompt{font-weight:750;margin:0 0 12px}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);transition:.15s}.answer:hover:not(:disabled){border-color:#a9bde9;background:#f9fbff}.letter{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f0f3f8;color:#62718a;font-size:12px;font-weight:800;flex:none}.answer.selected{border:2px solid var(--blue);background:#f3f6ff;padding:12px 14px}.answer.correct{border-color:#79c49a;background:#edfaf2}.answer.wrong{border-color:#e4a09a;background:#fff2f0}.answer:disabled{cursor:default}.feedback{margin-top:16px;border-radius:13px;padding:14px;font-size:14px}.feedback.good{background:#eaf7ef;color:#226c45}.feedback.bad{background:#fff0ed;color:#a4483e}.quiz-actions{display:flex;justify-content:flex-end;margin-top:20px}.quiz-actions button{min-width:170px}.muted{color:var(--muted)}.result{text-align:center;padding:35px 20px}.result-icon{font-size:48px}.result h2{font-size:32px;margin:8px 0}.result-score{font-size:48px;font-weight:850;color:var(--blue);letter-spacing:-.05em}.result p{color:var(--muted)}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.history-list{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:16px;border-radius:13px}.empty{background:#fff;border:1px dashed #cbd5e4;border-radius:18px;padding:35px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#98a3b4;font-size:12px;margin-top:45px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.topbar{height:65px;padding:0 15px}.nav button{padding:9px;font-size:12px}.profile{display:none}.container{padding:25px 15px 50px}.hero-main{padding:27px 23px;min-height:245px}.category-grid{gap:10px}.category{padding:15px}.category h3{font-size:14px}.category p{font-size:11px}.content-grid{grid-template-columns:1fr}.section-head h2{font-size:20px}.question-card{padding:20px 16px}.quiz-actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">ϕ</div><span>PHYSICS</span></div>
+  <nav class="nav" aria-label="Главная навигация">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="topics">Разделы</button>
+    <button data-page="stats">Статистика</button>
+  </nav>
+  <div class="profile">Мой тренажёр</div>
+</header>
+<main class="container">
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">Интерактивный тренажёр</div>
+      <h1>Физика становится понятнее.</h1>
+      <p>Изучай законы, вспоминай формулы и проверяй знания в коротких тренировках.</p>
+      <button class="primary" onclick="startQuiz('all')">Начать тренировку&nbsp; →</button>
+    </div>
+    <aside class="hero-side">
+      <div><div class="side-top"><span>ТВОЙ ПРОГРЕСС</span><span>✦</span></div><div class="streak" id="homeAccuracy">0% <small>точность</small></div><div class="muted" style="font-size:13px">Продолжай тренироваться — результат сохранится на этом устройстве.</div></div>
+      <div class="mini-stats"><div class="mini-stat"><b id="homeDone">0</b><span>Ответов дано</span></div><div class="mini-stat"><b id="homeCorrect">0</b><span>Верных ответов</span></div></div>
+    </aside>
+  </div>
+  <div class="section-head"><div><h2>Выбери раздел</h2><p>Начни с интересующей тебя темы</p></div><button class="ghost" onclick="showPage('topics')">Все разделы →</button></div>
+  <div class="category-grid" id="homeCategories"></div>
+  <div class="section-head"><div><h2>Как это работает</h2><p>Два формата, чтобы лучше запоминать</p></div></div>
+  <div class="content-grid">
+    <article class="info-card"><div class="cat-icon">✎</div><h3>Формула по описанию</h3><p>Прочитай описание физического закона и выбери правильную формулу из четырёх вариантов.</p></article>
+    <article class="info-card"><div class="cat-icon">∑</div><h3>Вставь пропущенную букву</h3><p>Посмотри на формулу с пропуском и определи, какая физическая величина скрывается.</p></article>
+  </div>
+</section>
+<section class="view" id="topics">
+  <div class="section-head" style="margin-top:0"><div><h2>Разделы физики</h2><p>Выбери тему для тренировки</p></div></div>
+  <div class="category-grid" id="allCategories"></div>
+</section>
+<section class="view" id="quiz">
+  <div class="quiz-wrap">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="quiz-top"><span id="quizCounter">Вопрос 1 из 10</span><span id="quizScore">0 правильных</span></div>
+    <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+    <div class="question-card" id="questionCard"></div>
+  </div>
+</section>
+<section class="view" id="result">
+  <div class="quiz-wrap question-card result" id="resultCard"></div>
+</section>
+<section class="view" id="stats">
+  <div class="section-head" style="margin-top:0"><div><h2>Статистика</h2><p>Твои результаты на этом устройстве</p></div></div>
+  <div class="content-grid" style="margin-bottom:20px">
+    <div class="info-card"><div class="muted">Всего ответов</div><div class="streak" id="statDone">0</div></div>
+    <div class="info-card"><div class="muted">Правильных ответов</div><div class="streak" id="statCorrect">0</div></div>
+  </div>
+  <div class="info-card"><h3 style="margin-top:0">Последние тренировки</h3><div class="history-list" id="historyList"></div></div>
+</section>
+<div class="footer">PHYSICS · Учись понимать, а не просто запоминать</div>
+</main>
+</div>
+<script>
+const topics=[
+ {id:'mechanics',name:'Механика',icon:'⚙️',desc:'Движение, силы и законы Ньютона'},
+ {id:'electricity',name:'Электричество',icon:'⚡',desc:'Ток, напряжение и сопротивление'},
+ {id:'kinematics',name:'Кинематика',icon:'➤',desc:'Путь, скорость и ускорение'},
+ {id:'energy',name:'Работа и энергия',icon:'◈',desc:'Работа, мощность и энергия'},
+ {id:'thermo',name:'Термодинамика',icon:'♨️',desc:'Температура и количество теплоты'},
+ {id:'optics',name:'Оптика',icon:'✧',desc:'Свет, линзы и отражение'}
+];
+const bank=[
+ {topic:'mechanics',title:'Второй закон Ньютона',desc:'Равнодействующая сила равна произведению массы тела на его ускорение.',formula:'F = m · a',type:0,options:['F = m · a','F = m / a','F = v · t','F = ρ · V'],answer:0,why:'Второй закон Ньютона: равнодействующая сила равна массе, умноженной на ускорение.'},
+ {topic:'mechanics',title:'Первый закон Ньютона',desc:'Тело сохраняет состояние покоя или равномерного прямолинейного движения, если равнодействующая сил равна нулю.',formula:'ΣF = 0',type:0,options:['ΣF = ma','ΣF = 0','F = mg','A = Fs'],answer:1,why:'При нулевой равнодействующей тело покоится или движется равномерно и прямолинейно.'},
+ {topic:'mechanics',title:'Сила тяжести',desc:'Сила, с которой Земля притягивает тело.',formula:'F = m · g',type:1,display:'F = ? · g',options:['m','v','t','s'],answer:0,why:'m — масса тела, g — ускорение свободного падения.'},
+ {topic:'mechanics',title:'Закон всемирного тяготения',desc:'Сила притяжения двух тел зависит от произведения их масс и обратно пропорциональна квадрату расстояния между ними.',formula:'F = Gm₁m₂ / r²',type:0,options:['F = Gm₁m₂/r²','F = ma','F = mg','F = kx'],answer:0,why:'G — гравитационная постоянная, r — расстояние между центрами масс.'},
+ {topic:'electricity',title:'Закон Ома',desc:'Сила тока на участке цепи равна напряжению, делённому на сопротивление.',formula:'I = U / R',type:1,display:'I = U / ?',options:['P','R','F','A'],answer:1,why:'R обозначает электрическое сопротивление.'},
+ {topic:'electricity',title:'Электрическая мощность',desc:'Мощность электрического тока равна произведению силы тока на напряжение.',formula:'P = U · I',type:0,options:['P = U · I','P = U / I','P = I / R','P = q / t'],answer:0,why:'Электрическая мощность равна произведению напряжения и силы тока.'},
+ {topic:'electricity',title:'Заряд через силу тока',desc:'Электрический заряд равен произведению силы тока на время его протекания.',formula:'q = I · t',type:1,display:'q = I · ?',options:['R','U','t','P'],answer:2,why:'t — время протекания тока.'},
+ {topic:'kinematics',title:'Равномерное движение',desc:'Скорость равна отношению пути ко времени, за которое этот путь пройден.',formula:'v = s / t',type:1,display:'v = s / ?',options:['a','m','t','F'],answer:2,why:'t — время движения.'},
+ {topic:'kinematics',title:'Ускорение',desc:'Ускорение равно изменению скорости за единицу времени.',formula:'a = (v − v₀) / t',type:1,display:'a = (v − v₀) / ?',options:['s','t','m','F'],answer:1,why:'t — промежуток времени, за который изменилась скорость.'},
+ {topic:'kinematics',title:'Путь при равноускоренном движении без начальной скорости',desc:'Путь равен половине произведения ускорения на квадрат времени.',formula:'s = at² / 2',type:0,options:['s = at²/2','s = vt','s = a/t','s = mv'],answer:0,why:'Для движения из состояния покоя s = at²/2.'},
+ {topic:'energy',title:'Механическая работа',desc:'Работа постоянной силы равна произведению силы, перемещения и косинуса угла между ними.',formula:'A = F · s · cos α',type:1,display:'A = F · s · ?',options:['sin α','cos α','tg α','g'],answer:1,why:'Используется косинус угла между направлением силы и перемещения.'},
+ {topic:'energy',title:'Кинетическая энергия',desc:'Энергия движения тела равна половине произведения массы на квадрат скорости.',formula:'Eₖ = mv² / 2',type:0,options:['E = mgh','Eₖ = mv²/2','E = Fs','E = Pt'],answer:1,why:'Кинетическая энергия зависит от массы и квадрата скорости.'},
+ {topic:'energy',title:'Мощность',desc:'Мощность равна работе, совершённой за единицу времени.',formula:'N = A / t',type:1,display:'N = A / ?',options:['v','m','t','s'],answer:2,why:'t — время совершения работы.'},
+ {topic:'thermo',title:'Количество теплоты при нагревании',desc:'Количество теплоты равно произведению удельной теплоёмкости, массы и изменения температуры.',formula:'Q = cmΔT',type:1,display:'Q = ? · m · ΔT',options:['c','v','p','R'],answer:0,why:'c — удельная теплоёмкость вещества.'},
+ {topic:'thermo',title:'Уравнение состояния идеального газа',desc:'Произведение давления и объёма равно произведению количества вещества, универсальной газовой постоянной и температуры.',formula:'pV = νRT',type:0,options:['pV = νRT','p = ρgh','Q = cmΔT','A = Fs'],answer:0,why:'Это уравнение Менделеева — Клапейрона.'},
+ {topic:'optics',title:'Формула тонкой линзы',desc:'Оптическая сила линзы равна сумме обратных расстояний до изображения и предмета с учётом знаков.',formula:'D = 1/F',type:1,display:'D = 1 / ?',options:['m','F','v','t'],answer:1,why:'F — фокусное расстояние линзы в метрах.'},
+ {topic:'optics',title:'Закон отражения света',desc:'Угол отражения света равен углу падения.',formula:'α = β',type:0,options:['α = β','α + β = 90°','α = 2β','α = 0'],answer:0,why:'Угол падения равен углу отражения; оба угла отсчитываются от нормали.'}
+];
+let quiz=[],index=0,score=0,selected=null,answered=false,currentTopic='all';
+const defaultStats={"done":0,"correct":0,"history":[]};
+function loadStats(){try{return JSON.parse(window.localStorage.getItem('physicsStats')||'null')||{...defaultStats,history:[]}}catch(e){return {...defaultStats,history:[]}}}
+function saveStats(){try{window.localStorage.setItem('physicsStats',JSON.stringify(stats))}catch(e){/* В режиме предпросмотра сохранение может быть недоступно. */}}
+let stats=loadStats();
+const $=id=>document.getElementById(id);
+function topicName(id){return topics.find(t=>t.id===id)?.name||'Все разделы'}
+function cards(target){$(target).innerHTML=topics.map(t=>`<button class="category" onclick="startQuiz('${t.id}')"><div class="cat-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="count">${bank.filter(q=>q.topic===t.id).length} заданий →</span></button>`).join('')}
+function showPage(page){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='stats')renderStats();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function shuffle(a){return [...a].sort(()=>Math.random()-.5)}
+function startQuiz(topic){currentTopic=topic;quiz=shuffle(bank.filter(q=>topic==='all'||q.topic===topic));index=0;score=0;selected=null;answered=false;renderQuestion();showPage('quiz')}
+function renderQuestion(){
+ const q=quiz[index],opts=q.type===0?shuffle(q.options.map((x,i)=>({text:x,correct:i===q.answer}))):shuffle(q.options.map((x,i)=>({text:x,correct:i===q.answer})));
+ q.currentOptions=opts;
+ $('quizCounter').textContent=`Вопрос ${index+1} из ${quiz.length}`;$('quizScore').textContent=`${score} правильных`;$('progressBar').style.width=`${index/quiz.length*100}%`;
+ $('questionCard').innerHTML=`<span class="tag">${topicName(q.topic)} · ${q.type===0?'Формула по описанию':'Пропущенная буква'}</span><h2>${q.title}</h2><p class="description">${q.desc}</p><div class="formula">${q.type===0?'Выбери правильную формулу':q.display}</div><p class="prompt">${q.type===0?'Какая формула соответствует описанию?':'Какая буква пропущена?'}</p><div class="answers">${opts.map((o,i)=>`<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span><span>${o.text}</span></button>`).join('')}</div><div id="feedback"></div><div class="quiz-actions"><button class="primary" id="checkBtn" disabled>Проверить ответ</button></div>`;
+ document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>{if(answered)return;selected=+b.dataset.i;document.querySelectorAll('.answer').forEach(x=>x.classList.toggle('selected',x===b));$('checkBtn').disabled=false}));
+ $('checkBtn').addEventListener('click',()=>{if(!answered)checkAnswer()});
+}
+function checkAnswer(){
+ const q=quiz[index];answered=true;const ok=q.currentOptions[selected].correct;if(ok)score++;
+ stats.done++;if(ok)stats.correct++;saveStats();
+ document.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(q.currentOptions[i].correct)b.classList.add('correct');else if(i===selected)b.classList.add('wrong')});
+ $('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Верно! Отличная работа.':'Почти! Правильный ответ подсвечен.'}</b><br>${q.why}</div>`;
+ $('quizScore').textContent=`${score} правильных`;$('checkBtn').textContent=index===quiz.length-1?'Завершить тренировку':'Следующий вопрос';$('checkBtn').disabled=false;
+ $('checkBtn').onclick=()=>{if(index===quiz.length-1)finishQuiz();else{index++;selected=null;answered=false;renderQuestion()}};
+}
+function finishQuiz(){
+ stats.history.unshift({topic:currentTopic,score,total:quiz.length,date:new Date().toLocaleDateString('ru-RU')});stats.history=stats.history.slice(0,8);saveStats();
+ const pct=Math.round(score/quiz.length*100);
+ $('resultCard').innerHTML=`<div class="result-icon">${pct>=80?'🏆':pct>=50?'⭐':'📘'}</div><span class="tag">Тренировка завершена</span><h2>${pct>=80?'Отличный результат!':pct>=50?'Хорошая работа!':'Продолжай учиться!'}</h2><div class="result-score">${score} / ${quiz.length}</div><p>Правильных ответов · ${pct}% точности</p><div class="progress"><span style="width:${pct}%"></span></div><p>${pct===100?'Без ошибок — великолепно!':'Разбирай объяснения и пробуй ещё раз. Каждый вопрос помогает закрепить знания.'}</p><div class="result-actions"><button class="primary" onclick="startQuiz('${currentTopic}')">Пройти ещё раз</button><button class="secondary" onclick="showPage('home')">На главную</button></div>`;
+ showPage('result');updateHome();
+}
+function updateHome(){const pct=stats.done?Math.round(stats.correct/stats.done*100):0;$('homeAccuracy').innerHTML=`${pct}% <small>точность</small>`;$('homeDone').textContent=stats.done;$('homeCorrect').textContent=stats.correct}
+function renderStats(){updateHome();$('statDone').textContent=stats.done;$('statCorrect').textContent=stats.correct;$('historyList').innerHTML=stats.history.length?stats.history.map(h=>`<div class="history-item"><div><b>${h.topic==='all'?'Все разделы':topicName(h.topic)}</b><div class="muted" style="font-size:12px">${h.date}</div></div><b>${h.score} / ${h.total}</b></div>`).join(''):'<div class="empty">Пока нет тренировок. Пройди первый тест — здесь появится история результатов.</div>'}
+cards('homeCategories');cards('allCategories');updateHome();
+</script>
+</body>
+</html>
