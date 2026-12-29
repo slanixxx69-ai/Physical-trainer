@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f5f7fb">
+<title>PHYSICS — тренажёр по физике</title>
+<style>
+:root{--bg:#f5f7fb;--card:#fff;--ink:#17243a;--muted:#75839a;--line:#e6ebf2;--blue:#3569d4;--blue2:#eaf0ff;--green:#218653;--red:#c45248;--shadow:0 12px 35px rgba(27,48,82,.07)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button{font:inherit;cursor:pointer}button:focus-visible{outline:3px solid #9db8ff;outline-offset:2px}.app{min-height:100vh}.topbar{height:76px;background:#ffffffd9;backdrop-filter:blur(14px);border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 max(24px,calc((100vw - 1180px)/2));position:sticky;top:0;z-index:5}.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.08em}.logo{width:38px;height:38px;border-radius:12px;background:var(--blue);color:#fff;display:grid;place-items:center;font-size:22px}.nav{display:flex;gap:7px}.nav button,.ghost{border:0;background:transparent;color:var(--muted);padding:10px 14px;border-radius:10px;font-weight:650}.nav button.active,.nav button:hover{background:var(--blue2);color:var(--blue)}.profile{font-size:13px;color:var(--muted);background:#f0f3f8;border-radius:30px;padding:8px 13px}.container{max-width:1180px;margin:auto;padding:42px 24px 70px}.hero{display:grid;grid-template-columns:1.35fr .65fr;gap:24px;align-items:stretch;margin-bottom:30px}.hero-main{background:linear-gradient(125deg,#183d83,#3974df);border-radius:24px;padding:38px;color:#fff;position:relative;overflow:hidden;min-height:260px}.hero-main:after{content:"";position:absolute;width:270px;height:270px;border:1px solid #ffffff24;border-radius:50%;right:-40px;top:-95px;box-shadow:0 0 0 35px #ffffff0b,0 0 0 70px #ffffff08}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.14em;font-weight:800;opacity:.72}.hero h1{font-size:clamp(30px,4vw,46px);line-height:1.1;max-width:540px;margin:15px 0 12px;letter-spacing:-.04em}.hero p{color:#dce7ff;max-width:520px;margin:0 0 24px}.primary,.secondary{border:0;border-radius:12px;padding:12px 18px;font-weight:750;transition:.18s}.primary{background:var(--blue);color:white;box-shadow:0 5px 14px #3569d433}.primary:hover{background:#2859bd;transform:translateY(-1px)}.hero .primary{background:#fff;color:#2457b9;position:relative;z-index:1}.secondary{background:#f0f4fb;color:#355078}.hero-side{background:#fff;border:1px solid var(--line);border-radius:24px;padding:25px;display:flex;flex-direction:column;justify-content:space-between;box-shadow:var(--shadow)}.side-top{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:13px}.streak{font-size:42px;font-weight:850;letter-spacing:-.05em;margin:15px 0 0}.streak small{font-size:15px;color:var(--muted);font-weight:600;letter-spacing:0}.mini-stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:18px}.mini-stat{background:#f6f8fc;border-radius:13px;padding:13px}.mini-stat b{display:block;font-size:20px}.mini-stat span{font-size:12px;color:var(--muted)}.section-head{display:flex;align-items:end;justify-content:space-between;margin:34px 0 17px}.section-head h2{margin:0;font-size:23px;letter-spacing:-.03em}.section-head p{margin:4px 0 0;color:var(--muted);font-size:13px}.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.category{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:left;transition:.2s;box-shadow:0 3px 12px #203c6505}.category:hover{transform:translateY(-3px);box-shadow:var(--shadow);border-color:#cbd8f3}.cat-icon{width:44px;height:44px;border-radius:13px;background:var(--blue2);display:grid;place-items:center;font-size:22px;margin-bottom:16px}.category h3{margin:0 0 5px;font-size:16px}.category p{margin:0;color:var(--muted);font-size:12px}.category .count{display:inline-block;margin-top:14px;color:var(--blue);font-size:12px;font-weight:750}.content-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px}.info-card h3{margin:0 0 8px}.info-card p{color:var(--muted);font-size:13px;margin:0}.view{display:none}.view.active{display:block}.quiz-wrap{max-width:780px;margin:0 auto}.back{border:0;background:transparent;color:var(--muted);font-weight:650;padding:7px 0;margin-bottom:17px}.quiz-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;color:var(--muted);font-size:13px}.progress{height:7px;background:#e4eaf3;border-radius:20px;overflow:hidden;margin-bottom:20px}.progress span{display:block;height:100%;background:var(--blue);border-radius:20px;transition:width .25s}.question-card{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(22px,4vw,34px);box-shadow:var(--shadow)}.tag{display:inline-block;background:var(--blue2);color:var(--blue);font-size:11px;font-weight:800;padding:6px 10px;border-radius:30px}.question-card h2{font-size:clamp(23px,4vw,30px);letter-spacing:-.035em;margin:15px 0 8px}.description{color:#63728a;margin:0 0 22px}.formula{background:#f2f5fb;border-radius:16px;text-align:center;padding:25px 12px;margin:18px 0 24px;color:#2457b9;font-size:clamp(28px,6vw,40px);font-weight:800;letter-spacing:.02em}.prompt{font-weight:750;margin:0 0 12px}.answers{display:grid;gap:10px}.answer{border:1px solid var(--line);background:#fff;border-radius:13px;padding:13px 15px;display:flex;align-items:center;gap:12px;text-align:left;color:var(--ink);transition:.15s}.answer:hover:not(:disabled){border-color:#a9bde9;background:#f9fbff}.letter{width:29px;height:29px;display:grid;place-items:center;border-radius:9px;background:#f0f3f8;color:#62718a;font-size:12px;font-weight:800;flex:none}.answer.selected{border:2px solid var(--blue);background:#f3f6ff;padding:12px 14px}.answer.correct{border-color:#79c49a;background:#edfaf2}.answer.wrong{border-color:#e4a09a;background:#fff2f0}.answer:disabled{cursor:default}.feedback{margin-top:16px;border-radius:13px;padding:14px;font-size:14px}.feedback.good{background:#eaf7ef;color:#226c45}.feedback.bad{background:#fff0ed;color:#a4483e}.task-given{background:#f2f5fb;border-radius:13px;padding:14px 16px;margin:14px 0;color:#40516c}.task-answer{font-size:23px;font-weight:850;color:#2457b9;background:#f2f5fb;border-radius:14px;text-align:center;padding:18px;margin:14px 0}.task-unit{font-size:13px;color:#75839a;font-weight:650}.quiz-actions{display:flex;justify-content:flex-end;margin-top:20px}.quiz-actions button{min-width:170px}.muted{color:var(--muted)}.result{text-align:center;padding:35px 20px}.result-icon{font-size:48px}.result h2{font-size:32px;margin:8px 0}.result-score{font-size:48px;font-weight:850;color:var(--blue);letter-spacing:-.05em}.result p{color:var(--muted)}.result-actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:24px}.history-list{display:grid;gap:10px}.history-item{display:flex;justify-content:space-between;align-items:center;background:#fff;border:1px solid var(--line);padding:16px;border-radius:13px}.empty{background:#fff;border:1px dashed #cbd5e4;border-radius:18px;padding:35px;text-align:center;color:var(--muted)}.footer{text-align:center;color:#98a3b4;font-size:12px;margin-top:45px}
+@media(max-width:850px){.hero{grid-template-columns:1fr}.category-grid{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.topbar{height:65px;padding:0 15px}.nav button{padding:9px;font-size:12px}.profile{display:none}.container{padding:25px 15px 50px}.hero-main{padding:27px 23px;min-height:245px}.category-grid{gap:10px}.category{padding:15px}.category h3{font-size:14px}.category p{font-size:11px}.content-grid{grid-template-columns:1fr}.section-head h2{font-size:20px}.question-card{padding:20px 16px}.quiz-actions button{width:100%}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="topbar">
+  <div class="brand"><div class="logo">ϕ</div><span>PHYSICS</span></div>
+  <nav class="nav" aria-label="Главная навигация">
+    <button class="active" data-page="home">Главная</button>
+    <button data-page="topics">Формулы</button>
+    <button data-page="tasks">Задачи</button>
+    <button data-page="stats">Статистика</button>
+  </nav>
+  <div class="profile">Мой тренажёр</div>
+</header>
+<main class="container">
+<section class="view active" id="home">
+  <div class="hero">
+    <div class="hero-main">
+      <div class="eyebrow">Интерактивный тренажёр</div>
+      <h1>Физика становится понятнее.</h1>
+      <p>Повторяй основные школьные формулы: все темы вперемешку или отдельно по выбранному разделу.</p>
+      <button class="primary" onclick="startQuiz('all')">Начать тренировку&nbsp; →</button>
+    </div>
+    <aside class="hero-side">
+      <div><div class="side-top"><span>ТВОЙ ПРОГРЕСС</span><span>✦</span></div><div class="streak" id="homeAccuracy">0% <small>точность</small></div><div class="muted" style="font-size:13px">Продолжай тренироваться — результат сохранится на этом устройстве.</div></div>
+      <div class="mini-stats"><div class="mini-stat"><b id="homeDone">0</b><span>Ответов дано</span></div><div class="mini-stat"><b id="homeCorrect">0</b><span>Верных ответов</span></div></div>
+    </aside>
+  </div>
+  <div class="section-head"><div><h2>Выбери раздел</h2><p>Начни с интересующей тебя темы</p></div><button class="ghost" onclick="showPage('topics')">Все разделы →</button></div>
+  <div class="category-grid" id="homeCategories"></div>
+  <div class="section-head"><div><h2>Как это работает</h2><p>Два формата, чтобы лучше запоминать</p></div></div>
+  <div class="content-grid">
+    <article class="info-card"><div class="cat-icon">✎</div><h3>Формула по описанию</h3><p>Прочитай описание физического закона и выбери правильную формулу из четырёх вариантов.</p></article>
+    <article class="info-card"><div class="cat-icon">∑</div><h3>Вставь пропущенную букву</h3><p>Посмотри на формулу с пропуском и определи, какая физическая величина скрывается.</p></article>
+  </div>
+</section>
+<section class="view" id="topics">
+  <div class="section-head" style="margin-top:0"><div><h2>Разделы физики</h2><p>Выбери тему для тренировки</p></div></div>
+  <div class="category-grid" id="allCategories"></div>
+</section>
+
+<section class="view" id="tasks">
+  <div class="section-head" style="margin-top:0">
+    <div><h2>Задачи по физике</h2><p>Тренируй применение формул: одно действие или два действия</p></div>
+  </div>
+  <div class="hero-main" style="min-height:0;margin-bottom:22px;padding:24px">
+    <div class="eyebrow">Практика</div>
+    <h2 style="margin:8px 0;font-size:26px">От формулы — к решению задачи</h2>
+    <p style="margin:0;color:#dce7ff">Каждый ответ проверяется сразу. После ответа показывается решение, затем автоматически открывается следующая задача.</p>
+  </div>
+  <div class="section-head"><div><h2>Выбери режим</h2><p>Можно решать вперемешку или по выбранной теме</p></div></div>
+  <div class="category-grid" id="taskModes">
+    <button class="category" onclick="startTasks('all','easy')"><div class="cat-icon">1</div><h3>Одно действие</h3><p>Подставь данные в одну формулу и найди ответ.</p><span class="count">2 варианта на формулу →</span></button>
+    <button class="category" onclick="startTasks('all','hard')"><div class="cat-icon">2</div><h3>Два действия</h3><p>Сначала найди промежуточную величину, затем ответ.</p><span class="count">Задачи на две формулы →</span></button>
+    <button class="category" onclick="startTasks('all','mixed')"><div class="cat-icon">↝</div><h3>Вперемешку</h3><p>Одно- и двухшаговые задачи из разных тем.</p><span class="count">Случайный порядок →</span></button>
+  </div>
+  <div class="section-head"><div><h2>Задачи по темам</h2><p>Выбери раздел и уровень сложности</p></div></div>
+  <div class="category-grid" id="taskCategories"></div>
+  <p class="muted" style="font-size:12px;margin-top:22px">Условия в тренажёре — учебные задачи, составленные по темам и формату подготовки ФИПИ. Оригинальные задания доступны в <a href="https://fipi.ru/ege/otkrytyy-bank-zadaniy-ege" target="_blank" rel="noopener">официальном открытом банке ФИПИ</a>.</p>
+</section>
+<section class="view" id="taskQuiz">
+  <div class="quiz-wrap">
+    <button class="back" onclick="showPage('tasks')">← К выбору задач</button>
+    <div class="quiz-top"><span id="taskCounter">Задача 1</span><span id="taskScore">0 решено верно</span></div>
+    <div class="progress"><span id="taskProgress" style="width:0%"></span></div>
+    <article class="question-card" id="taskCard"></article>
+  </div>
+</section>
+
+<section class="view" id="quiz">
+  <div class="quiz-wrap">
+    <button class="back" onclick="showPage('home')">← На главную</button>
+    <div class="quiz-top"><span id="quizCounter">Вопрос 1 из 10</span><span id="quizScore">0 правильных</span></div>
+    <div class="progress"><span id="progressBar" style="width:0%"></span></div>
+    <div class="question-card" id="questionCard"></div>
+  </div>
+</section>
+<section class="view" id="result">
+  <div class="quiz-wrap question-card result" id="resultCard"></div>
+</section>
+<section class="view" id="stats">
+  <div class="section-head" style="margin-top:0"><div><h2>Статистика</h2><p>Твои результаты на этом устройстве</p></div></div>
+  <div class="content-grid" style="margin-bottom:20px">
+    <div class="info-card"><div class="muted">Всего ответов</div><div class="streak" id="statDone">0</div></div>
+    <div class="info-card"><div class="muted">Правильных ответов</div><div class="streak" id="statCorrect">0</div></div>
+  </div>
+  <div class="info-card"><h3 style="margin-top:0">Последние тренировки</h3><div class="history-list" id="historyList"></div></div>
+</section>
+<div class="footer">PHYSICS · Учись понимать, а не просто запоминать</div>
+</main>
+</div>
+
+<script>
+const topics=[
+{id:'kinematics',name:'Кинематика',icon:'➤',desc:'Движение, скорость и ускорение'},
+{id:'dynamics',name:'Динамика',icon:'⚙️',desc:'Силы и законы Ньютона'},
+{id:'statics',name:'Статика и жидкости',icon:'▤',desc:'Давление, равновесие и Архимедова сила'},
+{id:'energy',name:'Работа и энергия',icon:'◈',desc:'Работа, мощность и энергия'},
+{id:'thermo',name:'Термодинамика',icon:'♨️',desc:'Теплота и идеальный газ'},
+{id:'electricity',name:'Электричество',icon:'⚡',desc:'Ток, напряжение и цепи'},
+{id:'magnetism',name:'Магнетизм',icon:'🧲',desc:'Магнитное поле и индукция'},
+{id:'oscillations',name:'Колебания и волны',icon:'〰️',desc:'Период, частота и волны'},
+{id:'optics',name:'Оптика',icon:'✧',desc:'Свет, линзы и отражение'},
+{id:'atomic',name:'Атомная физика',icon:'⚛️',desc:'Фотоны, атом и радиоактивность'}
+];
+// Основные школьные формулы. Это расширяемая база, а не буквально все формулы физики.
+const raw=[
+['kinematics','Скорость равномерного движения','Путь, пройденный за единицу времени.','v = s / t','t','Скорость равна пути, делённому на время.'],
+['kinematics','Путь равномерного движения','Произведение скорости на время.','s = vt','v','Путь равен скорости, умноженной на время.'],
+['kinematics','Время движения','Путь, делённый на скорость.','t = s / v','v','Время равно пути, делённому на скорость.'],
+['kinematics','Средняя скорость','Весь пройденный путь, делённый на всё время.','vср = sобщ / tобщ','sобщ','Для средней скорости берут общий путь и общее время.'],
+['kinematics','Ускорение','Изменение скорости за единицу времени.','a = (v − v₀) / t','t','Ускорение равно изменению скорости, делённому на время.'],
+['kinematics','Скорость при равноускоренном движении','Начальная скорость плюс произведение ускорения на время.','v = v₀ + at','a','При постоянном ускорении скорость изменяется линейно со временем.'],
+['kinematics','Перемещение при равноускоренном движении','Начальная скорость на время плюс половина ускорения на квадрат времени.','s = v₀t + at²/2','a','Формула перемещения при постоянном ускорении.'],
+['kinematics','Путь из состояния покоя','Половина произведения ускорения на квадрат времени.','s = at²/2','t','Формула применима, если начальная скорость равна нулю.'],
+['kinematics','Связь скорости и перемещения','Квадрат конечной скорости связан с начальной скоростью и ускорением.','v² − v₀² = 2as','a','Формула позволяет найти скорость без использования времени.'],
+['kinematics','Центростремительное ускорение','Квадрат скорости, делённый на радиус окружности.','aц = v²/r','r','Ускорение направлено к центру окружности.'],
+['kinematics','Период обращения','Время всех оборотов, делённое на число оборотов.','T = t/N','N','Период — время одного полного оборота.'],
+['kinematics','Частота обращения','Число оборотов за единицу времени.','ν = N/t','N','Частота измеряется в герцах.'],
+['dynamics','Второй закон Ньютона','Равнодействующая сила равна произведению массы на ускорение.','F = ma','m','Равнодействующая сила равна массе, умноженной на ускорение.'],
+['dynamics','Первый закон Ньютона','Равнодействующая всех сил, действующих на тело в инерциальной системе, равна нулю.','ΣF = 0','F','Тело сохраняет покой или равномерное прямолинейное движение.'],
+['dynamics','Третий закон Ньютона','Силы взаимодействия двух тел равны по модулю и противоположны по направлению.','F₁₂ = −F₂₁','F₁₂','Силы приложены к разным телам.'],
+['dynamics','Сила тяжести','Произведение массы тела на ускорение свободного падения.','Fтяж = mg','m','Сила тяжести направлена к центру Земли.'],
+['dynamics','Сила упругости','Жёсткость пружины, умноженная на её деформацию.','Fупр = kx','x','Закон Гука для упругой деформации.'],
+['dynamics','Сила трения скольжения','Коэффициент трения, умноженный на силу нормальной реакции.','Fтр = μN','μ','Сила трения скольжения пропорциональна силе реакции опоры.'],
+['dynamics','Всемирное тяготение','Произведение масс, гравитационной постоянной, делённое на квадрат расстояния.','F = Gm₁m₂/r²','r','Закон всемирного тяготения Ньютона.'],
+['dynamics','Импульс тела','Произведение массы тела на его скорость.','p = mv','v','Импульс тела — векторная величина.'],
+['dynamics','Импульс силы','Произведение постоянной силы на время её действия.','J = FΔt','Δt','Импульс силы равен изменению импульса тела.'],
+['statics','Давление','Перпендикулярная поверхности сила, делённая на площадь.','p = F/S','S','Давление равно силе, делённой на площадь.'],
+['statics','Гидростатическое давление','Плотность жидкости, ускорение свободного падения и глубина.','p = ρgh','h','Давление жидкости увеличивается с глубиной.'],
+['statics','Сила Архимеда','Плотность жидкости, g и объём погружённой части тела.','FА = ρжgV','V','Выталкивающая сила равна весу вытесненной жидкости.'],
+['statics','Плотность','Масса тела, делённая на его объём.','ρ = m/V','V','Плотность — масса единицы объёма.'],
+['statics','Момент силы','Сила, умноженная на плечо силы.','M = Fl','l','Момент силы характеризует вращательное действие силы.'],
+['statics','Правило рычага','Произведения сил на их плечи для равновесия равны.','F₁l₁ = F₂l₂','l₁','Условие равновесия рычага.'],
+['energy','Механическая работа','Сила, перемещение и косинус угла между ними, перемноженные.','A = Fs cos α','s','Работа постоянной силы зависит от угла между силой и перемещением.'],
+['energy','Мощность','Работа, совершённая за единицу времени.','N = A/t','t','Мощность характеризует быстроту совершения работы.'],
+['energy','Кинетическая энергия','Половина произведения массы на квадрат скорости.','Eк = mv²/2','m','Кинетическая энергия — энергия движения.'],
+['energy','Потенциальная энергия у поверхности Земли','Масса, ускорение свободного падения и высота.','Eп = mgh','h','Потенциальная энергия зависит от высоты.'],
+['energy','Энергия пружины','Половина произведения жёсткости на квадрат деформации.','Eупр = kx²/2','x','Энергия упруго деформированной пружины.'],
+['energy','КПД','Полезная работа, делённая на затраченную работу, умноженная на 100 процентов.','η = Aпол/Aзат · 100%','Aпол','Коэффициент полезного действия показывает эффективность устройства.'],
+['energy','Мощность при движении','Произведение силы на скорость при совпадении их направлений.','N = Fv','v','Мощность силы при движении в направлении силы.'],
+['energy','Закон сохранения механической энергии','Сумма кинетической и потенциальной энергий остаётся постоянной.','Eк₁ + Eп₁ = Eк₂ + Eп₂','Eп₁','При отсутствии потерь полная механическая энергия сохраняется.'],
+['thermo','Нагревание или охлаждение','Удельная теплоёмкость, масса и изменение температуры.','Q = cmΔT','c','Количество теплоты при изменении температуры.'],
+['thermo','Сгорание топлива','Удельная теплота сгорания, умноженная на массу топлива.','Q = qm','q','Количество теплоты, выделяемое при полном сгорании топлива.'],
+['thermo','Плавление','Удельная теплота плавления, умноженная на массу.','Q = λm','λ','Количество теплоты при плавлении вещества.'],
+['thermo','Парообразование','Удельная теплота парообразования, умноженная на массу.','Q = Lm','L','Количество теплоты при парообразовании.'],
+['thermo','Идеальный газ','Давление на объём равно количеству вещества на газовую постоянную и температуру.','pV = νRT','ν','Уравнение Менделеева — Клапейрона.'],
+['thermo','Закон Бойля — Мариотта','При постоянной температуре произведение давления на объём постоянно.','p₁V₁ = p₂V₂','V₁','Изотермический процесс.'],
+['thermo','Закон Гей-Люссака','При постоянном давлении объём пропорционален абсолютной температуре.','V₁/T₁ = V₂/T₂','T₁','Изобарный процесс.'],
+['thermo','Закон Шарля','При постоянном объёме давление пропорционально абсолютной температуре.','p₁/T₁ = p₂/T₂','p₁','Изохорный процесс.'],
+['thermo','Первый закон термодинамики','Теплота равна изменению внутренней энергии плюс работа газа.','Q = ΔU + A','ΔU','Первый закон термодинамики при работе, совершаемой газом.'],
+['thermo','Работа газа при постоянном давлении','Давление, умноженное на изменение объёма.','A = pΔV','ΔV','Работа газа в изобарном процессе.'],
+['electricity','Сила тока','Заряд, прошедший через поперечное сечение, делённый на время.','I = q/t','q','Сила тока — заряд за единицу времени.'],
+['electricity','Электрический заряд','Сила тока, умноженная на время.','q = It','I','Заряд, прошедший через проводник при постоянном токе.'],
+['electricity','Закон Ома','Напряжение, делённое на сопротивление.','I = U/R','R','Сила тока на участке цепи.'],
+['electricity','Напряжение','Работа электрического поля, делённая на заряд.','U = A/q','q','Напряжение равно работе по перемещению единичного заряда.'],
+['electricity','Сопротивление проводника','Удельное сопротивление на длину, делённое на площадь сечения.','R = ρl/S','S','Сопротивление зависит от материала, длины и площади сечения.'],
+['electricity','Последовательное соединение','Сумма сопротивлений всех последовательно соединённых проводников.','R = R₁ + R₂','R₁','При последовательном соединении сопротивления складываются.'],
+['electricity','Параллельное соединение','Сумма обратных сопротивлений ветвей равна обратному общему сопротивлению.','1/R = 1/R₁ + 1/R₂','R₁','Формула параллельного соединения двух сопротивлений и более.'],
+['electricity','Работа электрического тока','Напряжение, сила тока и время, перемноженные.','A = UIt','t','Работа электрического тока.'],
+['electricity','Мощность электрического тока','Произведение напряжения на силу тока.','P = UI','U','Мощность электрического тока.'],
+['electricity','Закон Джоуля — Ленца','Квадрат силы тока, сопротивление и время, перемноженные.','Q = I²Rt','t','Количество теплоты, выделенное током в проводнике.'],
+['electricity','Ёмкость конденсатора','Заряд, делённый на напряжение.','C = q/U','U','Электроёмкость конденсатора.'],
+['electricity','Энергия конденсатора','Половина произведения ёмкости на квадрат напряжения.','W = CU²/2','C','Энергия электрического поля конденсатора.'],
+['magnetism','Сила Ампера','Индукция, ток, длина проводника и синус угла.','FА = BIl sin α','B','Сила, действующая на проводник с током в магнитном поле.'],
+['magnetism','Сила Лоренца','Заряд, скорость и магнитная индукция для перпендикулярного движения.','FЛ = qvB','q','Модуль силы Лоренца при перпендикулярном движении.'],
+['magnetism','Магнитный поток','Индукция, площадь и косинус угла между полем и нормалью.','Φ = BS cos α','S','Магнитный поток через плоскую поверхность.'],
+['magnetism','ЭДС индукции','Изменение магнитного потока, делённое на промежуток времени со знаком минус.','ε = −ΔΦ/Δt','Δt','Закон электромагнитной индукции Фарадея.'],
+['oscillations','Период колебаний','Время, делённое на число полных колебаний.','T = t/N','N','Период — время одного полного колебания.'],
+['oscillations','Частота колебаний','Число колебаний за единицу времени.','ν = N/t','N','Частота измеряется в герцах.'],
+['oscillations','Связь периода и частоты','Единица, делённая на частоту.','T = 1/ν','ν','Период и частота — взаимно обратные величины.'],
+['oscillations','Пружинный маятник','Два пи, умноженные на корень из отношения массы к жёсткости.','T = 2π√(m/k)','k','Период колебаний груза на пружине.'],
+['oscillations','Математический маятник','Два пи, умноженные на корень из отношения длины к g.','T = 2π√(l/g)','l','Период малых колебаний математического маятника.'],
+['oscillations','Длина волны','Скорость волны, делённая на частоту.','λ = v/ν','ν','Расстояние, на которое распространяется волна за один период.'],
+['oscillations','Скорость волны','Длина волны, умноженная на частоту.','v = λν','λ','Скорость распространения волны.'],
+['optics','Закон отражения','Угол отражения равен углу падения.','α = β','β','Углы измеряются от нормали к поверхности.'],
+['optics','Показатель преломления','Скорость света в вакууме, делённая на скорость в среде.','n = c/v','v','Абсолютный показатель преломления среды.'],
+['optics','Закон преломления','Показатели преломления и синусы углов связаны равенством.','n₁sinα = n₂sinβ','n₂','Закон Снеллиуса.'],
+['optics','Оптическая сила линзы','Единица, делённая на фокусное расстояние в метрах.','D = 1/F','F','Оптическая сила измеряется в диоптриях.'],
+['optics','Формула тонкой линзы','Обратное фокусное расстояние равно сумме обратных расстояний.','1/F = 1/a + 1/b','b','Формула тонкой линзы с учётом принятого знакового соглашения.'],
+['optics','Линейное увеличение','Размер изображения, делённый на размер предмета.','Γ = H/h','h','Линейное увеличение линзы.'],
+['atomic','Энергия фотона','Постоянная Планка, умноженная на частоту.','E = hν','ν','Энергия фотона.'],
+['atomic','Энергия фотона через длину волны','Постоянная Планка на скорость света, делённая на длину волны.','E = hc/λ','λ','Энергия фотона через длину волны.'],
+['atomic','Уравнение фотоэффекта','Энергия фотона равна работе выхода плюс максимальная кинетическая энергия электрона.','hν = Aвых + Eк','Aвых','Уравнение Эйнштейна для внешнего фотоэффекта.'],
+['atomic','Эквивалентность массы и энергии','Масса, умноженная на квадрат скорости света.','E = mc²','m','Энергия покоя тела.'],
+['atomic','Радиоактивный распад','Число ядер уменьшается вдвое за каждый период полураспада.','N = N₀ · 2^(−t/T)','T','Закон радиоактивного распада через период полураспада.'],
+['atomic','Энергия связи','Дефект массы, умноженный на квадрат скорости света.','Eсв = Δmc²','Δm','Энергия связи ядра.']
+];
+const bank=raw.map(([topic,title,desc,formula,symbol,why])=>({topic,title,desc,formula,symbol,why}));
+const symbols=[...new Set(bank.map(q=>q.symbol))];
+let quiz=[],index=0,score=0,selected=null,answered=false,currentTopic='all',autoNextTimer=null;
+const defaultStats={done:0,correct:0,history:[]};
+function loadStats(){try{return JSON.parse(localStorage.getItem('physicsStats')||'null')||{...defaultStats,history:[]}}catch(e){return {...defaultStats,history:[]}}}
+let stats=loadStats();
+function saveStats(){try{localStorage.setItem('physicsStats',JSON.stringify(stats))}catch(e){}}
+const $=id=>document.getElementById(id);
+function topicName(id){return topics.find(t=>t.id===id)?.name||'Все разделы'}
+function shuffle(a){const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function cards(target){$(''+target).innerHTML=topics.map(t=>`<button class="category" onclick="startQuiz('${t.id}')"><div class="cat-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><span class="count">${bank.filter(q=>q.topic===t.id).length} формул · тренировка →</span></button>`).join('')}
+function showPage(page){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(page).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));if(page==='stats')renderStats();window.scrollTo({top:0,behavior:'smooth'})}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+function makeOptions(q,type){
+ if(type==='formula'){
+  const pool=shuffle(bank.filter(x=>x.formula!==q.formula).map(x=>x.formula));
+  const arr=shuffle([q.formula,...pool.slice(0,3)]);
+  return arr.map(text=>({text,correct:text===q.formula}));
+ }
+ const distract=shuffle(symbols.filter(s=>s!==q.symbol)).slice(0,3);
+ return shuffle([q.symbol,...distract]).map(text=>({text,correct:text===q.symbol}));
+}
+function startQuiz(topic){
+ if(autoNextTimer)clearTimeout(autoNextTimer);
+ currentTopic=topic;
+ const selectedBank=shuffle(bank.filter(q=>topic==='all'||q.topic===topic));
+ quiz=selectedBank.flatMap(q=>[{...q,type:0,options:makeOptions(q,'formula')},{...q,type:1,display:q.formula.replace(q.symbol,'____',1),options:makeOptions(q,'symbol')}]);
+ quiz=shuffle(quiz);index=0;score=0;selected=null;answered=false;renderQuestion();showPage('quiz');
+}
+function renderQuestion(){
+ const q=quiz[index];selected=null;answered=false;
+ $('quizCounter').textContent=`Вопрос ${index+1} из ${quiz.length}`;
+ $('quizScore').textContent=`${score} правильных`;
+ $('progressBar').style.width=`${index/quiz.length*100}%`;
+ $('questionCard').innerHTML=`<span class="tag">${topicName(q.topic)} · ${q.type===0?'Формула по описанию':'Пропущенное обозначение'}</span><h2>${q.title}</h2><p class="description">${q.desc}</p><div class="formula">${q.type===0?'Выбери правильную формулу':q.display}</div><p class="prompt">${q.type===0?'Какая формула соответствует описанию?':'Какое обозначение пропущено?'}</p><div class="answers">${q.options.map((o,i)=>`<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span><span>${o.text}</span></button>`).join('')}</div><div id="feedback"></div><p id="autoHint" class="muted" style="font-size:12px;margin-top:12px">Нажми на вариант — ответ появится сразу.</p>`;
+ document.querySelectorAll('.answer').forEach(b=>b.addEventListener('click',()=>{if(answered)return;selected=+b.dataset.i;checkAnswer()}));
+}
+function checkAnswer(){
+ const q=quiz[index];answered=true;const ok=q.options[selected].correct;if(ok)score++;
+ stats.done++;if(ok)stats.correct++;saveStats();
+ document.querySelectorAll('.answer').forEach((b,i)=>{b.disabled=true;if(q.options[i].correct)b.classList.add('correct');else if(i===selected)b.classList.add('wrong')});
+ $('feedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Верно!':'Неверно. Правильный ответ подсвечен.'}</b><br>${q.why}</div>`;
+ $('quizScore').textContent=`${score} правильных`;
+ $('autoHint').textContent='Следующий вопрос через 2 секунды…';
+ $('progressBar').style.width=`${(index+1)/quiz.length*100}%`;
+ autoNextTimer=setTimeout(()=>{if(index===quiz.length-1)finishQuiz();else{index++;renderQuestion()}},2000);
+}
+function finishQuiz(){
+ if(autoNextTimer)clearTimeout(autoNextTimer);
+ stats.history.unshift({topic:currentTopic,score,total:quiz.length,date:new Date().toLocaleDateString('ru-RU')});stats.history=stats.history.slice(0,8);saveStats();
+ const pct=Math.round(score/quiz.length*100);
+ $('resultCard').innerHTML=`<div class="result-icon">${pct>=80?'🏆':pct>=50?'⭐':'📘'}</div><span class="tag">Тренировка завершена</span><h2>${pct>=80?'Отличный результат!':pct>=50?'Хорошая работа!':'Продолжай учиться!'}</h2><div class="result-score">${score} / ${quiz.length}</div><p>Правильных ответов · ${pct}% точности</p><div class="progress"><span style="width:${pct}%"></span></div><p>${pct===100?'Без ошибок — великолепно!':'Разбирай объяснения и пробуй ещё раз. Каждый вопрос помогает закрепить знания.'}</p><div class="result-actions"><button class="primary" onclick="startQuiz('${currentTopic}')">Пройти ещё раз</button><button class="secondary" onclick="showPage('home')">На главную</button></div>`;
+ showPage('result');updateHome();
+}
+function updateHome(){const pct=stats.done?Math.round(stats.correct/stats.done*100):0;$('homeAccuracy').innerHTML=`${pct}% <small>точность</small>`;$('homeDone').textContent=stats.done;$('homeCorrect').textContent=stats.correct}
+function renderStats(){updateHome();$('statDone').textContent=stats.done;$('statCorrect').textContent=stats.correct;$('historyList').innerHTML=stats.history.length?stats.history.map(h=>`<div class="history-item"><div><b>${h.topic==='all'?'Все разделы':topicName(h.topic)}</b><div class="muted" style="font-size:12px">${h.date}</div></div><b>${h.score} / ${h.total}</b></div>`).join(''):'<div class="empty">Пока нет тренировок. Пройди первый тест — здесь появится история результатов.</div>'}
+cards('homeCategories');cards('allCategories');updateHome();
+
+// ---------------- TASK TRAINER ----------------
+// The numeric practice set is authored for this trainer and follows school/FIPI topic structure.
+// Each supported formula receives two one-step variants. Two-step tasks combine two related formulas.
+const taskSpecs = [
+ {topic:'kinematics',title:'Скорость равномерного движения',formula:'v = s / t',unit:'м/с',make:(k)=>{let t=2+k,s=30+10*k;return {text:`Велосипедист проехал ${s} м за ${t} с. Найди его скорость.`,given:`s = ${s} м; t = ${t} с`,answer:s/t,solution:`v = s / t = ${s} / ${t} = ${fmt(s/t)} м/с`}}},
+ {topic:'kinematics',title:'Путь равномерного движения',formula:'s = vt',unit:'м',make:(k)=>{let v=3+k,t=4+k;return {text:`Тело движется со скоростью ${v} м/с в течение ${t} с. Какой путь оно пройдёт?`,given:`v = ${v} м/с; t = ${t} с`,answer:v*t,solution:`s = vt = ${v} · ${t} = ${v*t} м`}}},
+ {topic:'kinematics',title:'Ускорение',formula:'a = (v − v₀) / t',unit:'м/с²',make:(k)=>{let v0=2+k,v=v0+6+2*k,t=2;return {text:`Скорость тела изменилась с ${v0} м/с до ${v} м/с за ${t} с. Найди ускорение.`,given:`v₀ = ${v0} м/с; v = ${v} м/с; t = ${t} с`,answer:(v-v0)/t,solution:`a = (v − v₀) / t = (${v} − ${v0}) / ${t} = ${fmt((v-v0)/t)} м/с²`}}},
+ {topic:'kinematics',title:'Скорость при равноускоренном движении',formula:'v = v₀ + at',unit:'м/с',make:(k)=>{let v0=2+k,a=2,t=3+k;return {text:`Тело имело начальную скорость ${v0} м/с и ускорение ${a} м/с². Найди скорость через ${t} с.`,given:`v₀ = ${v0} м/с; a = ${a} м/с²; t = ${t} с`,answer:v0+a*t,solution:`v = v₀ + at = ${v0} + ${a} · ${t} = ${v0+a*t} м/с`}}},
+ {topic:'dynamics',title:'Второй закон Ньютона',formula:'F = ma',unit:'Н',make:(k)=>{let m=2+k,a=3+k;return {text:`Тело массой ${m} кг движется с ускорением ${a} м/с². Найди равнодействующую силу.`,given:`m = ${m} кг; a = ${a} м/с²`,answer:m*a,solution:`F = ma = ${m} · ${a} = ${m*a} Н`}}},
+ {topic:'dynamics',title:'Сила тяжести',formula:'Fтяж = mg',unit:'Н',make:(k)=>{let m=2+k,g=10;return {text:`Найди силу тяжести, действующую на тело массой ${m} кг. Прими g = 10 Н/кг.`,given:`m = ${m} кг; g = ${g} Н/кг`,answer:m*g,solution:`Fтяж = mg = ${m} · ${g} = ${m*g} Н`}}},
+ {topic:'dynamics',title:'Импульс тела',formula:'p = mv',unit:'кг·м/с',make:(k)=>{let m=2+k,v=3+k;return {text:`Тело массой ${m} кг движется со скоростью ${v} м/с. Найди его импульс.`,given:`m = ${m} кг; v = ${v} м/с`,answer:m*v,solution:`p = mv = ${m} · ${v} = ${m*v} кг·м/с`}}},
+ {topic:'statics',title:'Давление',formula:'p = F / S',unit:'Па',make:(k)=>{let F=40+20*k,S=2+k;return {text:`Сила ${F} Н равномерно распределена по площади ${S} м². Найди давление.`,given:`F = ${F} Н; S = ${S} м²`,answer:F/S,solution:`p = F / S = ${F} / ${S} = ${fmt(F/S)} Па`}}},
+ {topic:'statics',title:'Плотность',formula:'ρ = m / V',unit:'кг/м³',make:(k)=>{let m=4+2*k,V=2;return {text:`Масса тела ${m} кг, объём ${V} м³. Найди плотность вещества.`,given:`m = ${m} кг; V = ${V} м³`,answer:m/V,solution:`ρ = m / V = ${m} / ${V} = ${m/V} кг/м³`}}},
+ {topic:'statics',title:'Гидростатическое давление',formula:'p = ρgh',unit:'Па',make:(k)=>{let rho=1000,h=1+k,g=10;return {text:`Определи давление воды на глубине ${h} м. Прими ρ = 1000 кг/м³ и g = 10 м/с².`,given:`ρ = ${rho} кг/м³; g = ${g} м/с²; h = ${h} м`,answer:rho*g*h,solution:`p = ρgh = ${rho} · ${g} · ${h} = ${rho*g*h} Па`}}},
+ {topic:'energy',title:'Механическая работа',formula:'A = Fs',unit:'Дж',make:(k)=>{let F=10+5*k,s=3+k;return {text:`Сила ${F} Н перемещает тело на ${s} м в направлении силы. Найди работу.`,given:`F = ${F} Н; s = ${s} м; α = 0°`,answer:F*s,solution:`A = Fs = ${F} · ${s} = ${F*s} Дж`}}},
+ {topic:'energy',title:'Мощность',formula:'N = A / t',unit:'Вт',make:(k)=>{let A=100+50*k,t=5;return {text:`Механизм совершил работу ${A} Дж за ${t} с. Найди мощность.`,given:`A = ${A} Дж; t = ${t} с`,answer:A/t,solution:`N = A / t = ${A} / ${t} = ${A/t} Вт`}}},
+ {topic:'energy',title:'Кинетическая энергия',formula:'Eк = mv²/2',unit:'Дж',make:(k)=>{let m=2+k,v=2+k;return {text:`Найди кинетическую энергию тела массой ${m} кг, движущегося со скоростью ${v} м/с.`,given:`m = ${m} кг; v = ${v} м/с`,answer:m*v*v/2,solution:`Eк = mv² / 2 = ${m} · ${v}² / 2 = ${m*v*v/2} Дж`}}},
+ {topic:'energy',title:'Потенциальная энергия',formula:'Eп = mgh',unit:'Дж',make:(k)=>{let m=2+k,h=2+k,g=10;return {text:`Тело массой ${m} кг находится на высоте ${h} м. Найди потенциальную энергию. g = 10 м/с².`,given:`m = ${m} кг; g = ${g} м/с²; h = ${h} м`,answer:m*g*h,solution:`Eп = mgh = ${m} · ${g} · ${h} = ${m*g*h} Дж`}}},
+ {topic:'thermo',title:'Количество теплоты при нагревании',formula:'Q = cmΔT',unit:'Дж',make:(k)=>{let c=4200,m=1,dT=5+k;return {text:`Какое количество теплоты нужно, чтобы нагреть ${m} кг воды на ${dT} °C? c = 4200 Дж/(кг·°C).`,given:`c = ${c} Дж/(кг·°C); m = ${m} кг; ΔT = ${dT} °C`,answer:c*m*dT,solution:`Q = cmΔT = ${c} · ${m} · ${dT} = ${c*m*dT} Дж`}}},
+ {topic:'electricity',title:'Закон Ома',formula:'I = U / R',unit:'А',make:(k)=>{let U=12+6*k,R=3;return {text:`Напряжение на резисторе ${U} В, сопротивление ${R} Ом. Найди силу тока.`,given:`U = ${U} В; R = ${R} Ом`,answer:U/R,solution:`I = U / R = ${U} / ${R} = ${fmt(U/R)} А`}}},
+ {topic:'electricity',title:'Сила электрического тока',formula:'I = q / t',unit:'А',make:(k)=>{let q=8+4*k,t=2;return {text:`Через проводник за ${t} с прошёл заряд ${q} Кл. Найди силу тока.`,given:`q = ${q} Кл; t = ${t} с`,answer:q/t,solution:`I = q / t = ${q} / ${t} = ${q/t} А`}}},
+ {topic:'electricity',title:'Мощность электрического тока',formula:'P = UI',unit:'Вт',make:(k)=>{let U=6+3*k,I=2;return {text:`Напряжение на приборе ${U} В, сила тока ${I} А. Найди мощность.`,given:`U = ${U} В; I = ${I} А`,answer:U*I,solution:`P = UI = ${U} · ${I} = ${U*I} Вт`}}},
+ {topic:'oscillations',title:'Период колебаний',formula:'T = t / N',unit:'с',make:(k)=>{let t=12+6*k,N=4;return {text:`За ${t} с маятник совершил ${N} полных колебаний. Найди период.`,given:`t = ${t} с; N = ${N}`,answer:t/N,solution:`T = t / N = ${t} / ${N} = ${t/N} с`}}},
+ {topic:'oscillations',title:'Скорость волны',formula:'v = λν',unit:'м/с',make:(k)=>{let lam=2+k,nu=3;return {text:`Длина волны равна ${lam} м, частота — ${nu} Гц. Найди скорость волны.`,given:`λ = ${lam} м; ν = ${nu} Гц`,answer:lam*nu,solution:`v = λν = ${lam} · ${nu} = ${lam*nu} м/с`}}},
+ {topic:'optics',title:'Оптическая сила линзы',formula:'D = 1/F',unit:'дптр',make:(k)=>{let F=0.5/(k+1);return {text:`Фокусное расстояние собирающей линзы равно ${F} м. Найди её оптическую силу.`,given:`F = ${F} м`,answer:1/F,solution:`D = 1 / F = 1 / ${F} = ${fmt(1/F)} дптр`}}},
+ {topic:'atomic',title:'Энергия фотона',formula:'E = hν',unit:'Дж',make:(k)=>{let h=6.63e-34,nu=(2+k)*1e14;return {text:`Частота фотона равна ${(2+k)} · 10¹⁴ Гц. Найди энергию фотона. h = 6,63 · 10⁻³⁴ Дж·с.`,given:`h = 6,63 · 10⁻³⁴ Дж·с; ν = ${(2+k)} · 10¹⁴ Гц`,answer:h*nu,solution:`E = hν = 6,63 · 10⁻³⁴ · ${(2+k)} · 10¹⁴ = ${sci(h*nu)} Дж`}}}
+];
+function fmt(n){return Number(n.toFixed(3)).toString().replace('.',',')}
+function sci(n){return n.toExponential(2).replace('.',',').replace('e',' · 10^')}
+const taskPairs = [
+ {topic:'kinematics',title:'Путь, затем скорость',make:k=>{let v=3+k,t=4+k,s=v*t;return {text:`Тело движется равноускоренно из состояния покоя с ускорением ${v} м/с² в течение ${t} с. Сначала найди путь по формуле s = at²/2, затем среднюю скорость vср = s/t.`,given:`a = ${v} м/с²; t = ${t} с`,answer:s/t,unit:'м/с',solution:`1) s = at²/2 = ${v} · ${t}² / 2 = ${s} м. 2) vср = s/t = ${s}/${t} = ${fmt(s/t)} м/с.`}}},
+ {topic:'dynamics',title:'Сила тяжести и вес',make:k=>{let m=2+k,g=10,F=m*g;return {text:`Тело массой ${m} кг покоится на горизонтальной опоре. Сначала найди силу тяжести, затем вес тела.`,given:`m = ${m} кг; g = ${g} Н/кг`,answer:F,unit:'Н',solution:`1) Fтяж = mg = ${m} · ${g} = ${F} Н. 2) При покое на горизонтальной опоре P = mg = ${F} Н.`}}},
+ {topic:'energy',title:'Кинетическая энергия и работа',make:k=>{let m=2+k,v=2+k,E=m*v*v/2;return {text:`Тело массой ${m} кг разгоняется из состояния покоя до скорости ${v} м/с. Найди изменение кинетической энергии, а затем работу равнодействующей силы.`,given:`m = ${m} кг; v₀ = 0; v = ${v} м/с`,answer:E,unit:'Дж',solution:`1) ΔEк = mv²/2 = ${m} · ${v}² / 2 = ${E} Дж. 2) По теореме о кинетической энергии A = ΔEк = ${E} Дж.`}}},
+ {topic:'electricity',title:'Сила тока и заряд',make:k=>{let U=12+6*k,R=3,t=2+k,I=U/R,q=I*t;return {text:`К резистору сопротивлением ${R} Ом приложено напряжение ${U} В. Найди силу тока, а затем заряд, прошедший за ${t} с.`,given:`U = ${U} В; R = ${R} Ом; t = ${t} с`,answer:q,unit:'Кл',solution:`1) I = U/R = ${U}/${R} = ${fmt(I)} А. 2) q = It = ${fmt(I)} · ${t} = ${fmt(q)} Кл.`}}},
+ {topic:'thermo',title:'Нагревание и изменение температуры',make:k=>{let Q=4200*(k+1)*5,c=4200,m=k+1,dT=Q/(c*m);return {text:`Воду массой ${m} кг нагрели, передав ей ${Q} Дж теплоты. Найди изменение температуры воды.`,given:`Q = ${Q} Дж; c = 4200 Дж/(кг·°C); m = ${m} кг`,answer:dT,unit:'°C',solution:`1) Используем Q = cmΔT. 2) ΔT = Q/(cm) = ${Q}/(4200 · ${m}) = ${fmt(dT)} °C.`}}}
+];
+function taskPool(topic,level){
+ let arr=[];
+ if(level==='easy'||level==='mixed'){
+  taskSpecs.forEach(spec=>{if(topic==='all'||spec.topic===topic){for(let k=0;k<2;k++){const d=spec.make(k);arr.push({topic:spec.topic,level:'easy',title:spec.title,formula:spec.formula,...d})}}});
+ }
+ if(level==='hard'||level==='mixed'){
+  taskPairs.forEach(spec=>{if(topic==='all'||spec.topic===topic){for(let k=0;k<2;k++){const d=spec.make(k);arr.push({topic:spec.topic,level:'hard',title:spec.title,formula:'Две связанные формулы',...d})}}});
+ }
+ return shuffle(arr);
+}
+let activeTasks=[],taskIndex=0,taskScore=0,taskTopic='all',taskLevel='mixed',taskTimer=null;
+function startTasks(topic,level){
+ if(taskTimer)clearTimeout(taskTimer);
+ taskTopic=topic;taskLevel=level;activeTasks=taskPool(topic,level);taskIndex=0;taskScore=0;
+ if(!activeTasks.length){alert('Для этой темы задачи выбранного уровня пока готовятся. Выбери другой режим.');return}
+ renderTask();showPage('taskQuiz');
+}
+function renderTask(){
+ const q=activeTasks[taskIndex];
+ $('taskCounter').textContent=`Задача ${taskIndex+1} из ${activeTasks.length}`;
+ $('taskScore').textContent=`${taskScore} верно`;
+ $('taskProgress').style.width=`${taskIndex/activeTasks.length*100}%`;
+ const n=q.answer, opts=shuffle([n,n*1.2,n+Math.max(2,Math.abs(n)*.25),n-Math.max(1,Math.abs(n)*.2)].map(x=>Number(x.toPrecision(4)))).filter((x,i,a)=>a.indexOf(x)===i);
+ while(opts.length<4)opts.push(Number((n+opts.length+1).toPrecision(4)));
+ const options=shuffle(opts.slice(0,4).map(x=>({value:x,correct:Math.abs(x-n)<Math.max(1e-10,Math.abs(n)*1e-8)})));
+ $('taskCard').innerHTML=`<span class="tag">${topicName(q.topic)}</span><p class="description" style="font-size:17px;line-height:1.65;margin-top:18px">${q.text}</p><p class="prompt">Выбери ответ (${q.unit}).</p><div class="answers">${options.map((o,i)=>`<button class="answer" data-i="${i}"><span class="letter">${'ABCD'[i]}</span><span>${fmt(o.value)} ${q.unit}</span></button>`).join('')}</div><div id="taskFeedback"></div><p class="muted" id="taskHint" style="font-size:12px;margin-top:12px">Нажми на ответ — решение появится сразу.</p>`;
+ document.querySelectorAll('#taskCard .answer').forEach(b=>b.addEventListener('click',()=>answerTask(+b.dataset.i,options,q)));
+}
+function answerTask(choice,options,q){
+ if($('taskCard').dataset.answered==='1')return;
+ $('taskCard').dataset.answered='1';
+ const ok=options[choice].correct;if(ok)taskScore++;
+ const correctText=`${fmt(q.answer)} ${q.unit}`;
+ document.querySelectorAll('#taskCard .answer').forEach((b,i)=>{b.disabled=true;if(options[i].correct)b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});
+ $('taskFeedback').innerHTML=`<div class="feedback ${ok?'good':'bad'}"><b>${ok?'Верно!':'Пока неверно. Правильный ответ: '+correctText}</b><br>${q.solution}</div>`;
+ $('taskHint').textContent='Следующая задача через 2 секунды…';
+ $('taskScore').textContent=`${taskScore} верно`;
+ $('taskProgress').style.width=`${(taskIndex+1)/activeTasks.length*100}%`;
+ taskTimer=setTimeout(()=>{if(taskIndex===activeTasks.length-1)finishTasks();else{taskIndex++;renderTask()}},2000);
+}
+function finishTasks(){
+ if(taskTimer)clearTimeout(taskTimer);
+ $('taskCard').dataset.answered='0';
+ $('resultCard').innerHTML=`<div class="result-icon">🧠</div><span class="tag">Задачи завершены</span><h2>Практика окончена!</h2><div class="result-score">${taskScore} / ${activeTasks.length}</div><p>Верных ответов</p><div class="result-actions"><button class="primary" onclick="startTasks('${taskTopic}','${taskLevel}')">Повторить</button><button class="secondary" onclick="showPage('tasks')">К выбору задач</button></div>`;
+ showPage('result');
+}
+function buildTaskCategories(){
+ $('taskCategories').innerHTML=topics.map(t=>`<div class="category"><div class="cat-icon">${t.icon}</div><h3>${t.name}</h3><p>${t.desc}</p><div style="display:grid;gap:7px;margin-top:13px"><button class="secondary" onclick="startTasks('${t.id}','easy')">Одно действие</button><button class="secondary" onclick="startTasks('${t.id}','hard')">Два действия</button><button class="secondary" onclick="startTasks('${t.id}','mixed')">Вперемешку</button></div></div>`).join('');
+}
+buildTaskCategories();
+
+</script>
+
+</body>
+</html>
